@@ -40,5 +40,14 @@ lerna-debug.log*
 .env.*.local
 
 # Prisma
-/prisma/migrations
+# Note: Prisma migrations should typically be committed to version control
+# Uncomment the line below if you want to ignore migrations:
+# src/prisma/migrations
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Build artifacts
+*.tsbuildinfo
 

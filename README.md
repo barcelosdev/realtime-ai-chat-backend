@@ -43,17 +43,39 @@ A production-ready NestJS backend for a real-time AI chat platform with Server-S
    cp .env.example .env
    ```
    
+   **Generate JWT Secrets** (required - must be at least 32 characters):
+   
+   **Option 1: Using the provided script** (recommended):
+   ```bash
+   node scripts/generate-secrets.js
+   ```
+   This will output two secure random secrets. Copy them to your `.env` file.
+   
+   **Option 2: Using OpenSSL**:
+   ```bash
+   openssl rand -hex 64  # For JWT_SECRET
+   openssl rand -hex 64  # For JWT_REFRESH_SECRET
+   ```
+   
+   **Option 3: Using Node.js directly**:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+   ```
+   Run this twice to generate both secrets.
+   
    Edit `.env` and fill in your configuration:
    ```env
    DATABASE_URL="postgresql://user:password@localhost:5432/realtime_ai_chat?schema=public"
-   JWT_SECRET="your-super-secret-jwt-key-change-this-in-production"
-   JWT_REFRESH_SECRET="your-super-secret-refresh-jwt-key-change-this-in-production"
+   JWT_SECRET="<generated-secret-here>"
+   JWT_REFRESH_SECRET="<generated-secret-here>"
    OPENAI_API_KEY="sk-your-openai-api-key-here"
    REDIS_URL="redis://localhost:6379"  # Optional
    PORT=3000
    NODE_ENV="development"
    CORS_ORIGINS="http://localhost:3000,http://localhost:5173"
    ```
+   
+   **Important**: Never commit your `.env` file or share these secrets publicly!
 
 4. **Set up the database**:
    ```bash
